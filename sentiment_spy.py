@@ -21,10 +21,10 @@ while True:
     if not user_input:
         print(f"{Fore.RED} Type a valid command or text. {Style.RESET_ALL}")
         continue
-    if user_input == exit():
+    if user_input.lower() == "exit":
         print(f"\n{Fore.BLUE} Exiting Sentiment Spy. Farewell, Agent {user_name}! 😊{Style.RESET_ALL}")
         break
-    if user_input == reset():
+    if user_input.lower() == "reset":
         conversation_history.clear()
         print(f"\n{Fore.CYAN} All conversation history cleared! {Style.RESET_ALL}")
         continue
@@ -48,15 +48,15 @@ while True:
         continue
     polarity = TextBlob(user_input).sentiment.polarity
     if polarity > 0.25:
-        sentiment_type == "Positive"
+        sentiment_type = "Positive"
         color = Fore.GREEN
         emoji = "😊"
     if polarity < -0.25:
-        sentiment_type == "Negative"
+        sentiment_type = "Negative"
         color = Fore.RED
         emoji = "😞"
     else:
-        sentiment_type == "Neutral"
+        sentiment_type = "Neutral"
         color = Fore.YELLOW
         emoji = "😭"
     conversation_history.append((user_input,polarity,sentiment_type))
